@@ -30,3 +30,9 @@ Claude should:
 - Suggest best practices.
 - Help debug code.
 - Avoid making assumptions about project requirements.
+
+## Project Rules
+
+- Build reusable components instead of duplicating UI.
+- Every form must include validation and accessibility checks.
+- New features should include tests before they are considered complete.
