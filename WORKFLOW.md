@@ -1,13 +1,41 @@
-# AI-Assisted Development Workflow Comparison
+# AI-Assisted Development Workflow
 
-For this exercise, I built the same settings form feature twice using two different prompting approaches. The first implementation used a single vague prompt with very little context, while the second used a detailed prompt that included project context, constraints, expected behavior, reusable components, and a verification step.
+## Feature
 
-The first approach was faster to start because it required almost no planning. However, the generated code required significant review and manual corrections. The implementation mixed responsibilities, lacked reusable components, and did not include tests. I also noticed that validation and accessibility considerations were either missing or only partially implemented, meaning additional work was required before the feature could be considered complete.
+Mini Movie Explorer — movie search and browsing interface.
 
-The second approach took longer to prepare because I spent more time writing the prompt and planning the implementation. However, the overall development process was smoother. Claude generated reusable components such as `FormField` and `SettingsForm`, updated the project dependencies appropriately, and created test files for the new components. The generated code followed a clearer structure and required much less manual editing.
+## Round One: Vague AI Prompt
 
-Comparing both branches showed that investing time in prompt engineering reduced the overall review effort. Although the second prompt appeared slower initially, it produced a higher-quality implementation that was easier to understand, maintain, and verify.
+The first implementation was created from a simple request to build a small movie explorer using React and a movie API. The AI generated the initial application structure, API service, search interface, movie cards, responsive styling, and loading/error states.
 
-One AI mistake I caught was that some generated code required verification against the existing project structure and dependencies before it could be accepted. Rather than assuming everything was correct, I reviewed the implementation, checked the generated files, and confirmed they fit the project before committing the changes.
+The initial version compiled successfully, but review revealed several issues. The most noticeable was a leftover `#root` CSS rule with a `max-width` of 600px from the previous Settings Form project. This prevented the movie grid from using the available desktop width even though the new application had wider responsive styles.
 
-This exercise demonstrated that AI-assisted development is not about accepting generated code without review. The quality of the result depended heavily on the quality of the prompt, the provided constraints, and the verification process. Going forward, I will spend more time designing prompts and validating AI-generated code before integrating it into my projects.
+The initial version also had no remaining tests after the old Settings Form tests were removed. Running Vitest therefore failed with `No test files found`.
+
+## Round Two: Engineered AI Workflow
+
+The second round used a more precise development process. The AI was first asked to inspect the existing project and propose a simple component structure before implementation. The implementation prompt then specified the existing React + TypeScript + Vite stack, required environment variables for the API key, loading/error/empty states, responsive behavior, and verification through tests and a production build.
+
+The review stage also specifically checked API handling, accessibility, responsive behavior, edge cases, security, testing, and obsolete code.
+
+The improved version removed the inherited global width restriction, added a fallback for failed movie poster images, added lazy loading, removed obsolete Settings Form files and dependencies, and added tests for the search bar, movie cards, and application states.
+
+## Correctness
+
+The engineered workflow produced stronger verification. The final implementation passed both the test suite and production build. Vitest reported 3 test files and 6 passing tests, while `npm run build` completed successfully.
+
+## Accessibility and Edge Cases
+
+The improved implementation handles missing or failed poster images with an accessible fallback. Loading, error, empty-result, and successful states are also explicitly handled. The review identified additional accessibility and API robustness improvements that can be addressed as the application develops.
+
+## Review Effort
+
+The vague approach was initially faster but required more corrective review because important project remnants and edge cases were missed. The engineered approach required more planning and review upfront but reduced uncertainty and made verification measurable.
+
+## AI Mistake Caught
+
+One concrete AI mistake was allowing the old `#root { max-width: 600px; }` styling from the Settings Form project to remain. I identified the conflict during review and removed it so the movie explorer could use its intended responsive layout.
+
+## Conclusion
+
+The comparison showed that a precise AI workflow is more reliable than accepting an initial generated implementation. Planning, file-aware instructions, explicit constraints, review, and automated verification produced a more maintainable and testable result.
